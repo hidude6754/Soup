@@ -1,0 +1,30 @@
+#include <windows.h>
+#include "version.h"
+1 ICON "app.ico"
+1 RT_MANIFEST "app.manifest"
+#ifdef SOUP_PAYLOAD
+APP RCDATA "Soup.exe"
+REMOVER RCDATA "Uninstall.exe"
+#define WHAT "Soup Setup"
+#else
+#define WHAT "Soup Uninstaller"
+#endif
+1 VERSIONINFO
+FILEVERSION SOUP_VERSION_NUM
+PRODUCTVERSION SOUP_VERSION_NUM
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", WHAT
+      VALUE "ProductName", "Soup"
+      VALUE "FileVersion", SOUP_VERSION
+      VALUE "ProductVersion", SOUP_VERSION
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
